@@ -1,12 +1,16 @@
-import os
+from pathlib import Path
 
-ENTRY = "By 2030, my toothbrush will send my dentist a monthly report, and they'll both know I only flossed twice before my last appointment."
+PARTS = [
+    "By 2030, my toothbrush will send my dentist a monthly report,",
+    "and they'll both know I only flossed twice before my last appointment.",
+]
+ENTRY = " ".join(PARTS)
 
 
 def write_entry():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
+    output = Path("/output") / "entry.txt"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
